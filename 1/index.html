@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Қыз ұзату — Диляра</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Tenor+Sans&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #fbf6f2;
+    --beige: #d9c7bd;
+    --accent: #b08a74;
+    --text: #3a2e2b;
+    --card: #fff;
+    --muted: #8a756c;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family: "Tenor Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.4;
+  }
+
+  /* wrapper */
+  .container{
+    max-width:1100px;
+    margin:0 auto;
+    padding:20px;
+  }
+
+  /* Hero */
+  .hero{
+    position:relative;
+    border-radius:14px;
+    overflow:hidden;
+    background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.4));
+    box-shadow:0 8px 30px rgba(38,30,23,0.08);
+  }
+  .hero .cover{
+    width:100%;
+    height:60vh;
+    min-height:420px;
+    background-image:url('images/main.jpg');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+  }
+  .hero::before, .hero::after{
+    content:"";
+    position:absolute;
+    pointer-events:none;
+  }
+  /* decorative leaves (corners) */
+  .hero::before{
+    width:220px;height:120px;
+    left:12px; top:12px;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(184,147,122,0.14), transparent 40%),
+      url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="220" height="120"><g fill="%23b08a74" fill-opacity="0.22"><path d="M10 90c30-40 90-40 120-10"/></g></svg>') no-repeat;
+    background-size:contain;
+  }
+  .hero::after{
+    width:220px;height:120px;
+    right:12px; bottom:12px;
+    transform:rotate(180deg);
+    background:
+      radial-gradient(circle at 70% 70%, rgba(184,147,122,0.12), transparent 40%),
+      url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="220" height="120"><g fill="%23b08a74" fill-opacity="0.18"><path d="M10 90c30-40 90-40 120-10"/></g></svg>') no-repeat;
+    background-size:contain;
+  }
+
+  .hero-info{
+    position:absolute;
+    z-index:2;
+    text-align:center;
+    color:var(--card);
+    width:100%;
+    padding:24px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+    top:50%;
+    transform:translateY(-50%);
+    text-shadow: 0 2px 6px rgba(0,0,0,0.28);
+  }
+  .label{
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(4px);
+    border-radius:10px;
+    padding:12px 18px;
+    color:var(--card);
+    font-weight:600;
+    letter-spacing:0.6px;
+    border:1px solid rgba(255,255,255,0.12);
+  }
+  h1{
+    font-family: "Playfair Display", serif;
+    margin:0;
+    font-size:3rem;
+    color:var(--card);
+    letter-spacing:0.6px;
+  }
+  p.subtitle{
+    margin:0;
+    color:var(--card);
+    opacity:0.95;
+    font-size:1.1rem;
+  }
+
+  /* main sections grid */
+  .grid{
+    display:grid;
+    grid-template-columns: 1fr 360px;
+    gap:28px;
+    margin-top:20px;
+    align-items:start;
+  }
+
+  /* left column content */
+  .card{
+    background:var(--card);
+    border-radius:12px;
+    padding:20px;
+    box-shadow:0 6px 20px rgba(50,40,35,0.06);
+    border:1px solid rgba(0,0,0,0.03);
+  }
+
+  /* Greeting box */
+  .greeting{
+    background: linear-gradient(180deg, rgba(208,175,156,0.06), rgba(208,175,156,0.03));
+    border-radius:12px;
+    padding:24px;
+    margin-bottom:18px;
+    display:flex;
+    gap:16px;
+    align-items:center;
+  }
+  .greeting .floral{
+    width:72px;height:72px;border-radius:10px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><g fill="%23b08a74" fill-opacity="0.28"><circle cx="30" cy="30" r="30"/><circle cx="70" cy="70" r="28"/></g></svg>') center/cover no-repeat;
+  }
+  .greeting h3{ margin:0; font-family:"Playfair Display", serif; font-size:1.6rem; color:var(--accent) }
+  .greeting p{ margin:4px 0 0 0; color:var(--muted) }
+
+  /* Date/time block */
+  .when{
+    display:flex;
+    gap:18px;
+    align-items:center;
+    margin:16px 0 10px 0;
+  }
+  .when .date{
+    min-width:160px;
+    padding:14px;
+    border-radius:10px;
+    background:linear-gradient(180deg, rgba(208,175,156,0.03), rgba(208,175,156,0.0));
+    border:1px dashed rgba(176,138,116,0.14);
+    text-align:center;
+  }
+  .date .big{
+    font-family: "Playfair Display", serif;
+    font-size:2rem;
+    color:var(--accent);
+  }
+  .when .place{
+    flex:1;
+    color:var(--muted);
+    font-size:0.98rem;
+  }
+
+  /* Calendar miniature */
+  .mini-cal{
+    margin-top:10px;
+    display:block;
+  }
+  .mini-cal .days{
+    display:grid;
+    grid-template-columns: repeat(7,1fr);
+    gap:6px;
+    margin-top:10px;
+    text-align:center;
+    font-size:0.9rem;
+  }
+  .mini-cal .day{
+    padding:8px 6px;
+    border-radius:8px;
+    background:transparent;
+    color:var(--muted);
+  }
+  .mini-cal .day.heart{
+    background:linear-gradient(180deg,var(--beige), #f6eae6);
+    border-radius:50%;
+    width:44px;height:44px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--accent);
+    font-weight:700;
+    box-shadow:0 6px 18px rgba(176,138,116,0.12);
+  }
+
+  /* Photo strip */
+  .photos-row{
+    display:flex;
+    gap:10px;
+    margin-top:16px;
+    flex-wrap:wrap;
+  }
+  .photos-row img{
+    width:120px;height:120px;object-fit:cover;border-radius:10px;border:1px solid rgba(0,0,0,0.04);
+  }
+
+  /* Right column */
+  .right{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+    position:relative;
+  }
+
+  /* Audio controls area */
+  .audio-holder{
+    padding:14px;border-radius:10px;background:linear-gradient(180deg, rgba(208,175,156,0.03), transparent);
+    display:flex;align-items:center;gap:12px;
+  }
+  .play-btn{
+    width:52px;height:52px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;border:none;
+    box-shadow:0 6px 20px rgba(176,138,116,0.14);
+  }
+  .audio-info{ font-size:0.95rem;color:var(--muted) }
+
+  /* bottom big photo */
+  .bottom-photo{
+    width:100%;
+    height:320px;
+    border-radius:12px;
+    overflow:hidden;
+    background: #eee url('images/photo1.jpg') center/cover no-repeat;
+  }
+
+  /* footer note */
+  .note{
+    text-align:center;
+    color:var(--muted);
+    margin-top:14px;
+    font-size:0.9rem;
+  }
+
+  /* Responsive styles */
+ /* маленький телефон */
+@media (max-width: 411px) {
+  body { background-color: #e0f7fa; }
+}
+
+/* средний телефон */
+@media (min-width: 412px) and (max-width: 767px) {
+  body { background-color: #c8e6c9; }
+}
+
+/* планшет */
+@media (min-width: 768px) {
+  body { background-color: #fff3e0; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Hero -->
+  <header class="hero card" aria-label="Главная">
+    <div class="cover" role="img" aria-hidden="true"></div>
+    <div class="hero-info">
+      <div class="label">Құрметті қонақтар!</div>
+      <h1>Диляраның Қыз ұзату</h1>
+      <p class="subtitle">Сіздерді аяулы қызымыздың ақ босағасына шығарып салуға шақырамыз</p>
+    </div>
+  </header>
+
+  <!-- main grid -->
+  <main class="grid">
+
+    <!-- left column -->
+    <section class="left">
+      <div class="card greeting">
+        <div class="floral" aria-hidden="true"></div>
+        <div>
+          <h3>Диляраның Қыз ұзату</h3>
+          <p>Ата-ананың аяулы алақанынан ақ босағасына шығарып салуға арналған салтанатты дастарханымызға шақырамыз.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="when">
+          <div class="date" aria-hidden="true">
+            <div style="font-size:0.85rem;color:var(--muted)">сенбі</div>
+            <div class="big">6</div>
+            <div style="font-size:0.9rem;color:var(--muted);margin-top:6px">маусым 2026 • 17:00</div>
+          </div>
+          <div class="place">
+            <strong>Қай күн?</strong>
+            <div style="height:8px"></div>
+            <div class="mini-cal">
+              <div style="font-weight:600;color:var(--muted);font-size:0.98rem">маусым 2026</div>
+              <div style="display:flex;gap:6px;margin-top:8px;color:var(--muted);font-size:0.9rem">
+                <div style="width:100%;text-align:center">ДС</div>
+                <div style="width:100%;text-align:center">СС</div>
+                <div style="width:100%;text-align:center">СР</div>
+                <div style="width:100%;text-align:center">БС</div>
+                <div style="width:100%;text-align:center">ЖМ</div>
+                <div style="width:100%;text-align:center">СН</div>
+                <div style="width:100%;text-align:center">ЖС</div>
+              </div>
+              <div class="days" id="miniDays" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="photos-row" aria-hidden="true">
+          <img src="photo1.jpg" alt="Фото">
+          <img src="photo2.jpg" alt="Фото">
+          <img src="photo3.jpg" alt="Фото">
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div style="width:68px;height:68px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid rgba(0,0,0,0.04)">
+            <svg width="46" height="34" viewBox="0 0 46 34" xmlns="http://www.w3.org/2000/svg"><rect width="46" height="34" fill="#00a3de"/><path d="M23 6c-3 0-5.5 2.5-5.5 5.5S20 17 23 17s5.5-2.5 5.5-5.5S26 6 23 6zm0 2c1.9 0 3.5 1.6 3.5 3.5S24.9 15 23 15s-3.5-1.6-3.5-3.5S21.1 8 23 8z" fill="#ffd24a"/></svg>
+          </div>
+          <div>
+            <div style="font-weight:700">Мекен-жайы</div>
+            <div class="addr-text">
+              Орда банкетный залы<br>
+              Павлодар қаласы, Қазақстан
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- right column -->
+    <aside class="right">
+      <div class="card audio-holder" id="audioCard">
+        <button class="play-btn" id="playBtn" aria-label="Play/pause">▶️</button>
+        <div>
+          <div class="audio-info"><strong>Ән: Қыз ұзату — Тұғыр</strong></div>
+          <div style="font-size:0.85rem;color:var(--muted);margin-top:6px">Музыка будет запускаться автоматически (если браузер разрешает)</div>
+        </div>
+        <audio id="bgAudio" src="music/song.mp3" loop preload="auto" playsinline></audio>
+      </div>
+
+      <!-- Google Form iframe -->
+      <div class="card" style="text-align:center; padding:20px;">
+        <h3 style="margin:0 0 10px 0;">Қатысуыңызды растаңыз</h3>
+        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfMVaHuSU2_mqUQmr1LBJnvk9j5dY_DMTaNkGvCvAYYmuE0ww/viewform?embedded=true"
+                width="100%" height="600" frameborder="0" marginheight="0" marginwidth="0">Жүктелуде…</iframe>
+      </div>
+
+      <div class="card bottom-photo" aria-hidden="true"></div>
+
+      <div class="note card">
+        <div>Кез келген өзгерістерді оңай орнатуға болады — замените файлы в папке <code>images/</code> и <code>music/song.mp3</code>.</div>
+      </div>
+    </aside>
+
+  </main>
+</div>
+
+<script>
+/* ========== Calendar miniature (June 2026) ========== */
+(function renderMiniCal(){
+  const container = document.getElementById('miniDays');
+  const year = 2026, month = 5;
+  let first = new Date(year, month, 1).getDay();
+  let startIndex = (first === 0) ? 6 : first - 1;
+  const daysInMonth = new Date(year, month+1, 0).getDate();
+  container.innerHTML = '';
+  for(let i=0;i<startIndex;i++){
+    const el = document.createElement('div');
+    el.className='day'; el.textContent='';
+    container.appendChild(el);
+  }
+  for(let d=1; d<=daysInMonth; d++){
+    const el = document.createElement('div');
+    if(d === 6){ el.className='day heart'; el.innerHTML = '♥️'; }
+    else{ el.className='day'; el.textContent = d; }
+    container.appendChild(el);
+  }
+})();
+
+/* ========== Play audio ========== */
+const audio = document.getElementById('bgAudio');
+const playBtn = document.getElementById('playBtn');
+async function tryPlay(){ try{ await audio.play(); playBtn.textContent = '▮▮'; }catch(e){ playBtn.textContent = '▶️'; } }
+window.addEventListener('load', () => { setTimeout(()=> tryPlay(), 300); });
+function toggleAudio(){ if(audio.paused){ audio.play().then(()=> playBtn.textContent='▮▮').catch(()=> playBtn.textContent='▶️'); } else{ audio.pause(); playBtn.textContent='▶️'; } }
+playBtn.addEventListener('click', toggleAudio);
+function resumeOnInteract(){ tryPlay(); window.removeEventListener('touchstart', resumeOnInteract); window.removeEventListener('click', resumeOnInteract); }
+window.addEventListener('touchstart', resumeOnInteract, {passive:true});
+window.addEventListener('click', resumeOnInteract, {passive:true});
+document.querySelector('.cover').style.backgroundImage = "url('images/main.jpg')";
+(function initCountdown(){ const target = new Date("June 6, 2026 17:00:00").getTime(); const timerInterval = setInterval(()=>{ const now = Date.now(); const distance = target - now; if(distance <= 0){ clearInterval(timerInterval); } },1000); })();
+</script>
+
+</body>
+</html>
